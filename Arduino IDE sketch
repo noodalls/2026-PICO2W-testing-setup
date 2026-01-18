@@ -94,7 +94,7 @@ int query_time = 100;
 int QUIT_TIME = 350;
 
 int OPT1 = 27;
-int OPT2 = 6
+int OPT2 = 28;
 
 float OPT1_time = 0;
 float OPT2_time = 0;
@@ -374,10 +374,10 @@ if (cursor_position == 1||cursor_position ==2) {
   display.setCursor(0,56);display.print(trial_number);display.print("/");display.print(TRIAL_MAX);
   display.print("(");display.print(OPT1_count);display.print("/");display.print(OPT2_count);display.print(")");
   
-  display.setCursor(0, 8);display.print(OPT1_results[trial_number]);display.print("/");display.print(OPT1_avg);
-  display.setCursor(96, 8);display.print("P1/av");
-  display.setCursor(0, 16);display.print(OPT2_results[trial_number]);display.print("/");display.print(OPT2_avg);
-  display.setCursor(96, 16);display.print("P2/av");
+  display.setCursor(0, 16);display.print(OPT1_results[trial_number]);display.print("/");display.print(OPT1_avg);
+  display.setCursor(96, 16);display.print("P1/av");
+  display.setCursor(0, 24);display.print(OPT2_results[trial_number]);display.print("/");display.print(OPT2_avg);
+  display.setCursor(96, 24);display.print("P2/av");
   
   //display.setCursor(80, 56);display.print(OPT1_current);
   //display.setCursor(104, 56);display.print(OPT2_current);
@@ -387,30 +387,31 @@ if (cursor_position == 1||cursor_position ==2) {
   
 
   if (cursor_position == 5 || cursor_position == 6) {
-    display.setCursor(96, 24);display.print("P1/\\/");
-    display.setCursor(96, 32);display.print("P2/\\/");
-    display.setCursor(96, 40);display.print("hz/ms");
-    display.setCursor(32, 48);display.print(upper,0);
-    display.setCursor(96, 48);display.print(lower,0);
+    display.setCursor(96, 32);display.print("P1/\\/");
+    display.setCursor(96, 40);display.print("P2/\\/");
+    display.setCursor(96, 48);display.print("hz/ms");
+    
+    display.setCursor(32, 8);display.print(upper,0);
+    display.setCursor(96, 8);display.print(lower,0);
   }
     
   if (cursor_position == 5) {
-    display.setCursor(0, 24);display.print(OPT1_top_a);display.print("/");display.print(OPT1_bottom_a);
-    display.setCursor(0, 32);display.print(OPT2_top_a);display.print("/");display.print(OPT2_bottom_a);
-    display.setCursor(0, 40);display.print(screen_hz_known);display.print("/");display.print(screen_draw_time_known);
+    display.setCursor(0, 32);display.print(OPT1_top_a);display.print("/");display.print(OPT1_bottom_a);
+    display.setCursor(0, 40);display.print(OPT2_top_a);display.print("/");display.print(OPT2_bottom_a);
+    display.setCursor(0, 48);display.print(screen_hz_known);display.print("/");display.print(screen_draw_time_known);
     }
 
   
   if (cursor_position == 6) {
-    display.setCursor(0, 24);display.print(OPT1_top_b);display.print("/");display.print(OPT1_bottom_b);
-    display.setCursor(0, 32);display.print(OPT2_top_a);display.print("/");display.print(OPT2_bottom_a);
-    display.setCursor(0, 40);display.print(screen_hz_calculated);display.print("/");display.print(screen_draw_time_calculated);
+    display.setCursor(0, 32);display.print(OPT1_top_b);display.print("/");display.print(OPT1_bottom_b);
+    display.setCursor(0, 40);display.print(OPT1_top_b);display.print("/");display.print(OPT1_bottom_b);
+    display.setCursor(0, 48);display.print(screen_hz_calculated);display.print("/");display.print(screen_draw_time_calculated);
        
   }
 
     if (cursor_position == 7){
 
-    display.setCursor(0,32);display.print(OPT1_top_a-OPT2_top_a);
+    display.setCursor(0,32);display.print(OPT1_top_a-OPT2_top_a);//should this be average?
 
     display.setCursor(0,40);display.print(P1_wins);
     display.setCursor(32,40);display.print(P1_P2_draw);
@@ -579,11 +580,11 @@ void create_sheet(){
   results = "";
   results = results+",,,";
   
-  if (cursor_position == 7){results=results+"Phototransistor - known hz,";}
-  else if(cursor_position == 8){results=results+"Phototransistor - calculated,";}
-  else if(cursor_position == 9){results=results+"Phototransistor - compare,";}
+  if (cursor_position == 5){results=results+"Phototransistor - known hz,";}
+  else if(cursor_position == 6){results=results+"Phototransistor - calculated,";}
+  else if(cursor_position == 7){results=results+"Phototransistor - compare,";}
   else{results=results+",";}
-  if (cursor_position == 8){
+  if (cursor_position == 6){
     results = results + OPT1_top_b;  results = results + ",";
     results = results + OPT1_top_b;  results = results + ",";
   }
